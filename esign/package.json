@@ -1,0 +1,37 @@
+{
+  "name": "lrpb-esign",
+  "version": "1.0.0",
+  "description": "LRPB Sign - self-hosted electronic signature platform",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test test/unit/*.test.js && node test/e2e.js",
+    "test:unit": "node --test test/unit/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@fontsource/dancing-script": "^5.3.0",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@signpdf/placeholder-pdf-lib": "^4.1.0",
+    "@signpdf/signer-p12": "^4.1.0",
+    "@signpdf/signpdf": "^4.1.0",
+    "@signpdf/utils": "^4.1.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "node-forge": "^1.4.4",
+    "nodemailer": "^10.6.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

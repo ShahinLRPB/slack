@@ -1,0 +1,33 @@
+# Production: app + Caddy (automatic HTTPS certificates from Let's Encrypt).
+# 1) Point a DNS A record (e.g. sign.propertybuyersar.com) at this server.
+# 2) cp .env.example .env  and fill it in.
+# 3) docker compose up -d --build
+# 4) docker compose exec app node scripts/create-admin.js "Your Name" you@company.com 'a-strong-password'
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+    expose:
+      - "3000"
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+volumes:
+  caddy_data:
+  caddy_config:
